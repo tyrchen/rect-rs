@@ -18,11 +18,15 @@
           <span>rect-rs</span>
         </a>
         <nav class="nav-links" aria-label="Primary">
-          <a href="#install">Install</a>
-          <a href="#releases">Release</a>
-          <a href="#usage">Usage</a>
-          <a href="#config">Profiles &amp; Presets</a>
-          <a href="#agents">Agent Loop</a>
+          <a href="#install" data-i18n="nav.install">Install</a>
+          <a href="#releases" data-i18n="nav.release">Release</a>
+          <a href="#usage" data-i18n="nav.usage">Usage</a>
+          <a href="#config" data-i18n="nav.config">Profiles &amp; Presets</a>
+          <a href="#agents" data-i18n="nav.agents">Agent Loop</a>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="zh">中文</button>
+          </div>
           <a
             class="nav-cta"
             href="https://github.com/tyrchen/rect-rs"
@@ -40,14 +44,16 @@
           <div class="hero-copy">
             <div class="pill">
               <span class="dot"></span>
-              <span>macOS &middot; Pure Rust &middot; Developer ID Signed</span>
+              <span data-i18n="hero.pill"
+                >macOS &middot; Pure Rust &middot; Developer ID Signed</span
+              >
             </div>
-            <h1>
+            <h1 data-i18n-html="hero.title">
               Declarative macOS<br />
               multi-window layouts<br />
               in one command.
             </h1>
-            <p class="lead">
+            <p class="lead" data-i18n-html="hero.lead">
               <strong>rect-rs</strong> is a daemonless, zero-SIP, agent-first CLI
               for arranging macOS application windows. Describe horizontal ratios,
               2D grids, profiles, and multi-screen presets — inspect actual vs.
@@ -55,8 +61,18 @@
               <code>undo</code>.
             </p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="#releases">Download Latest Release</a>
-              <a class="btn btn-secondary" href="#usage">Read Quick Start</a>
+              <a
+                class="btn btn-primary"
+                href="#releases"
+                data-i18n="hero.ctaDownload"
+                >Download Latest Release</a
+              >
+              <a
+                class="btn btn-secondary"
+                href="#usage"
+                data-i18n="hero.ctaGuide"
+                >Read Quick Start</a
+              >
             </div>
             <div class="install-inline">
               <code id="hero-install-cmd"
@@ -66,6 +82,7 @@
                 class="copy-btn"
                 type="button"
                 data-copy="curl -fsSL https://tyrchen.github.io/rect-rs/install.sh | sh"
+                data-i18n="common.copy"
               >
                 Copy
               </button>
@@ -78,16 +95,36 @@
                 <span></span><span></span><span></span>
               </div>
               <div class="demo-tabs" role="tablist">
-                <button class="tab active" type="button" data-demo="tri">
+                <button
+                  class="tab active"
+                  type="button"
+                  data-demo="tri"
+                  data-i18n="demo.tabTri"
+                >
                   3-Way Equal
                 </button>
-                <button class="tab" type="button" data-demo="center">
+                <button
+                  class="tab"
+                  type="button"
+                  data-demo="center"
+                  data-i18n="demo.tabCenter"
+                >
                   Center 50%
                 </button>
-                <button class="tab" type="button" data-demo="dsl">
+                <button
+                  class="tab"
+                  type="button"
+                  data-demo="dsl"
+                  data-i18n="demo.tabDsl"
+                >
                   2D Grid DSL
                 </button>
-                <button class="tab" type="button" data-demo="solo">
+                <button
+                  class="tab"
+                  type="button"
+                  data-demo="solo"
+                  data-i18n="demo.tabSolo"
+                >
                   Centered Solo
                 </button>
               </div>
@@ -107,6 +144,7 @@
                 class="copy-btn"
                 type="button"
                 data-copy="rect-rs tile chrome ghostty axon"
+                data-i18n="common.copy"
               >
                 Copy
               </button>
@@ -119,8 +157,8 @@
         <div class="container">
           <div class="feature-grid">
             <article class="card">
-              <h3>Rectangle-Grade Reliability</h3>
-              <p>
+              <h3 data-i18n="features.f1Title">Rectangle-Grade Reliability</h3>
+              <p data-i18n-html="features.f1Body">
                 RAII <code>AXEnhancedUserInterface</code> guard prevents Chrome,
                 Electron, and Firefox snap-back (auto-skipped when VoiceOver or
                 Switch Control is active), paired with dynamic
@@ -129,8 +167,8 @@
               </p>
             </article>
             <article class="card">
-              <h3>Profiles &amp; Multi-Screen Presets</h3>
-              <p>
+              <h3 data-i18n="features.f2Title">Profiles &amp; Multi-Screen Presets</h3>
+              <p data-i18n-html="features.f2Body">
                 Define reusable <code>[profiles.&lt;name&gt;]</code> (such as
                 <code>strict</code>, <code>reflow</code>, <code>auto-launch</code>,
                 or <code>compact</code>) and <code>[presets.&lt;name&gt;]</code> in
@@ -138,8 +176,8 @@
               </p>
             </article>
             <article class="card">
-              <h3>Agent-First JSON Closed Loop</h3>
-              <p>
+              <h3 data-i18n="features.f3Title">Agent-First JSON Closed Loop</h3>
+              <p data-i18n-html="features.f3Body">
                 <code>inspect --json</code> &rarr; <code>--dry-run --json</code>
                 &rarr; <code>apply --spec - --json</code> &rarr;
                 <code>undo --json</code>. Reports exact <code>requested</code>,
@@ -148,8 +186,8 @@
               </p>
             </article>
             <article class="card">
-              <h3>Zero Daemon, Zero SIP</h3>
-              <p>
+              <h3 data-i18n="features.f4Title">Zero Daemon, Zero SIP</h3>
+              <p data-i18n="features.f4Body">
                 Single signed native Rust binary with millisecond cold start. No
                 menu bar app, no background process, no SIP disabled — runs on
                 standard macOS Accessibility APIs.
@@ -163,15 +201,17 @@
         <div class="container">
           <div class="section-head">
             <div>
-              <h2>Latest Release</h2>
-              <p class="muted">
+              <h2 data-i18n="release.heading">Latest Release</h2>
+              <p class="muted" data-i18n="release.sub">
                 Signed macOS binaries built with hardened runtime and Developer ID
                 Application certificate.
               </p>
             </div>
             <div class="release-meta">
               <span id="release-tag" class="badge">v0.1.0</span>
-              <span id="release-date" class="muted">Loading latest release...</span>
+              <span id="release-date" class="muted" data-i18n="release.loading"
+                >Loading latest release...</span
+              >
             </div>
           </div>
 
@@ -183,7 +223,9 @@
                 target="_blank"
                 rel="noopener"
               >
-                <span class="asset-title">Universal macOS (Apple Silicon + Intel)</span>
+                <span class="asset-title" data-i18n="release.assetUniversal"
+                  >Universal macOS (Apple Silicon + Intel)</span
+                >
                 <span class="asset-sub">universal-apple-darwin.tar.gz</span>
               </a>
               <a
@@ -192,7 +234,9 @@
                 target="_blank"
                 rel="noopener"
               >
-                <span class="asset-title">Apple Silicon (M1 / M2 / M3 / M4)</span>
+                <span class="asset-title" data-i18n="release.assetArm64"
+                  >Apple Silicon (arm64)</span
+                >
                 <span class="asset-sub">aarch64-apple-darwin.tar.gz</span>
               </a>
               <a
@@ -201,7 +245,9 @@
                 target="_blank"
                 rel="noopener"
               >
-                <span class="asset-title">Intel macOS</span>
+                <span class="asset-title" data-i18n="release.assetX64"
+                  >Intel macOS (x86_64)</span
+                >
                 <span class="asset-sub">x86_64-apple-darwin.tar.gz</span>
               </a>
               <a
@@ -210,24 +256,31 @@
                 target="_blank"
                 rel="noopener"
               >
-                <span class="asset-title">Checksums</span>
+                <span class="asset-title" data-i18n="release.assetSha"
+                  >SHA-256 Checksums</span
+                >
                 <span class="asset-sub">SHA256SUMS.txt</span>
               </a>
             </div>
             <div class="release-notes">
               <div class="release-notes-head">
-                <h3 id="release-name">Release Notes</h3>
+                <h3 id="release-name" data-i18n="release.notesHeading">
+                  Release Notes
+                </h3>
                 <a
                   id="release-url"
                   href="https://github.com/tyrchen/rect-rs/releases"
                   target="_blank"
                   rel="noopener"
+                  data-i18n="release.viewAll"
                   >View all releases on GitHub &rarr;</a
                 >
               </div>
-              <pre id="release-body" class="notes-body">
-Fetching latest release details from GitHub...</pre
-              >
+              <pre
+                id="release-body"
+                class="notes-body"
+                data-i18n="release.fetching"
+              >Fetching latest release details from GitHub...</pre>
             </div>
           </div>
         </div>
@@ -235,11 +288,13 @@ Fetching latest release details from GitHub...</pre
 
       <section id="install" class="section section-alt">
         <div class="container">
-          <h2>Install &amp; First-Time Setup</h2>
+          <h2 data-i18n="install.heading">Install &amp; First-Time Setup</h2>
           <div class="two-col">
             <div class="card">
-              <h3>1. Install the signed macOS binary</h3>
-              <p class="muted">
+              <h3 data-i18n="install.step1Title">
+                1. Install the signed macOS binary
+              </h3>
+              <p class="muted" data-i18n-html="install.step1Body">
                 Downloads the matching signed release tarball, verifies its
                 SHA-256 checksum and code signature, and installs to
                 <code>~/.local/bin/rect-rs</code>.
@@ -250,11 +305,16 @@ Fetching latest release details from GitHub...</pre
                   class="copy-btn"
                   type="button"
                   data-copy="curl -fsSL https://tyrchen.github.io/rect-rs/install.sh | sh"
+                  data-i18n="common.copy"
                 >
                   Copy
                 </button>
               </div>
-              <p class="muted" style="margin-top: 14px">
+              <p
+                class="muted"
+                style="margin-top: 14px"
+                data-i18n="install.fromSource"
+              >
                 Or build from source with Rust 2024:
               </p>
               <div class="code-block">
@@ -263,6 +323,7 @@ Fetching latest release details from GitHub...</pre
                   class="copy-btn"
                   type="button"
                   data-copy="cargo install --git https://github.com/tyrchen/rect-rs rect-rs"
+                  data-i18n="common.copy"
                 >
                   Copy
                 </button>
@@ -270,14 +331,16 @@ Fetching latest release details from GitHub...</pre
             </div>
 
             <div class="card">
-              <h3>2. Grant Accessibility permission</h3>
-              <p class="muted">
+              <h3 data-i18n="install.step2Title">
+                2. Grant Accessibility permission
+              </h3>
+              <p class="muted" data-i18n="install.step2Body">
                 macOS requires Accessibility permission for your terminal app
                 (Ghostty, iTerm2, Terminal, Warp, etc.) to move other applications'
                 windows.
               </p>
               <div class="code-block">
-                <pre><code># Verify permission (triggers macOS Settings prompt if needed)
+                <pre><code id="install-step2-code"># Verify permission (triggers macOS Settings prompt if needed)
 rect-rs doctor --prompt
 
 # Generate starter ~/.config/rect-rs/config.toml
@@ -286,13 +349,22 @@ rect-rs config init</code></pre>
                   class="copy-btn"
                   type="button"
                   data-copy="rect-rs doctor --prompt && rect-rs config init"
+                  data-i18n="common.copy"
                 >
                   Copy
                 </button>
               </div>
-              <p class="muted" style="margin-top: 12px">
-                Go to <strong>System Settings &rarr; Privacy &amp; Security &rarr;
-                Accessibility</strong> and toggle your terminal app on.
+              <p
+                class="muted"
+                style="margin-top: 12px"
+                data-i18n-html="install.step2Tip"
+              >
+                Go to
+                <strong
+                  >System Settings &rarr; Privacy &amp; Security &rarr;
+                  Accessibility</strong
+                >
+                and toggle your terminal app on.
               </p>
             </div>
           </div>
@@ -301,12 +373,12 @@ rect-rs config init</code></pre>
 
       <section id="usage" class="section">
         <div class="container">
-          <h2>Everyday Commands</h2>
+          <h2 data-i18n="usage.heading">Everyday Commands</h2>
           <div class="two-col">
             <div class="card">
-              <h3>Horizontal Tiling &amp; Center Focus</h3>
+              <h3 data-i18n="usage.card1Title">Horizontal Tiling &amp; Center Focus</h3>
               <div class="code-block">
-                <pre><code># Equal 3-column split (left to right)
+                <pre><code id="usage-code-1"># Equal 3-column split (left to right)
 rect-rs tile chrome ghostty axon
 
 # Center Ghostty at 50%; Chrome &amp; Safari split remaining 50%
@@ -324,9 +396,9 @@ rect-rs tile _ ghostty:60% _</code></pre>
             </div>
 
             <div class="card">
-              <h3>2D Layouts, Selectors &amp; Undo</h3>
+              <h3 data-i18n="usage.card2Title">2D Layouts, Selectors &amp; Undo</h3>
               <div class="code-block">
-                <pre><code># Compact 2D DSL: `|` = horizontal row, `/` = vertical col
+                <pre><code id="usage-code-2"># Compact 2D DSL: `|` = horizontal row, `/` = vertical col
 rect-rs apply --dsl 'ghostty:60% | (chrome / safari)'
 
 # Target specific window by Z-order, title regex, or CGWindowID
@@ -344,47 +416,63 @@ rect-rs undo --steps 2</code></pre>
           </div>
 
           <div class="card" style="margin-top: 20px">
-            <h3>Command &amp; Flag Reference</h3>
+            <h3 data-i18n="usage.refTitle">Command &amp; Flag Reference</h3>
             <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
-                    <th>Command</th>
-                    <th>Description</th>
+                    <th data-i18n="usage.colCmd">Command</th>
+                    <th data-i18n="usage.colDesc">Description</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td><code>rect-rs doctor [--prompt] [--json]</code></td>
-                    <td>Check Accessibility trust, displays, assistive-tech flags, and config path.</td>
+                    <td data-i18n="usage.cmdDoctor">
+                      Check Accessibility trust, displays, assistive-tech flags, and config path.
+                    </td>
                   </tr>
                   <tr>
                     <td><code>rect-rs inspect [--screen SEL] [--all-windows] [--json]</code></td>
-                    <td>List displays and open windows on the current Space in AX top-left coordinates.</td>
+                    <td data-i18n="usage.cmdInspect">
+                      List displays and open windows on the current Space in AX top-left coordinates.
+                    </td>
                   </tr>
                   <tr>
                     <td><code>rect-rs tile &lt;ITEMS...&gt;</code></td>
-                    <td>Arrange windows left-to-right with <code>%</code>, <code>px</code>, weights, or <code>_</code> placeholders.</td>
+                    <td data-i18n-html="usage.cmdTile">
+                      Arrange windows left-to-right with <code>%</code>, <code>px</code>, weights, or <code>_</code> placeholders.
+                    </td>
                   </tr>
                   <tr>
                     <td><code>rect-rs center &lt;APP&gt; &lt;SIZE&gt; [--sides ...]</code></td>
-                    <td>Center one window with optional flanking apps.</td>
+                    <td data-i18n="usage.cmdCenter">
+                      Center one window with optional flanking apps.
+                    </td>
                   </tr>
                   <tr>
                     <td><code>rect-rs apply (--spec PATH|- | --dsl EXPR)</code></td>
-                    <td>Apply arbitrary 2D or multi-screen JSON specs or compact DSL expressions.</td>
+                    <td data-i18n="usage.cmdApply">
+                      Apply arbitrary 2D or multi-screen JSON specs or compact DSL expressions.
+                    </td>
                   </tr>
                   <tr>
-                    <td><code>rect-rs preset &lt;NAME&gt;</code> (alias <code>p</code>)</td>
-                    <td>Invoke a preset; also supports <code>list</code>, <code>show</code>, <code>capture</code>, <code>delete</code>.</td>
+                    <td><code>rect-rs preset &lt;NAME&gt;</code> (<span data-i18n="usage.alias">alias</span> <code>p</code>)</td>
+                    <td data-i18n-html="usage.cmdPreset">
+                      Invoke a preset; also supports <code>list</code>, <code>show</code>, <code>capture</code>, <code>delete</code>.
+                    </td>
                   </tr>
                   <tr>
                     <td><code>rect-rs profile (list | show &lt;NAME&gt;)</code></td>
-                    <td>Inspect configured profiles and active defaults.</td>
+                    <td data-i18n="usage.cmdProfile">
+                      Inspect configured profiles and active defaults.
+                    </td>
                   </tr>
                   <tr>
                     <td><code>rect-rs undo [--steps N] [--dry-run] [--json]</code></td>
-                    <td>Restore window frames from the 20-step snapshot stack.</td>
+                    <td data-i18n="usage.cmdUndo">
+                      Restore window frames from the 20-step snapshot stack.
+                    </td>
                   </tr>
                 </tbody>
               </table>
@@ -395,8 +483,10 @@ rect-rs undo --steps 2</code></pre>
 
       <section id="config" class="section section-alt">
         <div class="container">
-          <h2>Profiles &amp; Presets (<code>~/.config/rect-rs/config.toml</code>)</h2>
-          <p class="muted section-sub">
+          <h2 data-i18n-html="config.heading">
+            Profiles &amp; Presets (<code>~/.config/rect-rs/config.toml</code>)
+          </h2>
+          <p class="muted section-sub" data-i18n-html="config.sub">
             Configure missing-window policies (<code>keep-slot</code>,
             <code>reflow</code>, <code>launch</code>, <code>error</code>), spacing,
             and target displays globally, per profile, or per preset. Precedence:
@@ -404,7 +494,7 @@ rect-rs undo --steps 2</code></pre>
           </p>
           <div class="two-col">
             <div class="card">
-              <h3>Sample Configuration</h3>
+              <h3 data-i18n="config.sampleTitle">Sample Configuration</h3>
               <div class="code-block">
                 <pre><code>[defaults]
 screen = "main"
@@ -446,9 +536,9 @@ columns = ["slack", "notes"]</code></pre>
             </div>
 
             <div class="card">
-              <h3>Working with Profiles &amp; Presets</h3>
+              <h3 data-i18n="config.workflowTitle">Working with Profiles &amp; Presets</h3>
               <div class="code-block">
-                <pre><code># List configured profiles &amp; presets
+                <pre><code id="config-code"># List configured profiles &amp; presets
 rect-rs profile list
 rect-rs preset list
 
@@ -464,7 +554,7 @@ rect-rs preset capture my-desk --profile reflow
 # Delete a saved preset
 rect-rs preset delete my-desk</code></pre>
               </div>
-              <div class="callout">
+              <div class="callout" data-i18n-html="config.tip">
                 <strong>Tip:</strong> Set <code>RECT_RS_CONFIG</code> or pass
                 <code>--config /path/to/config.toml</code> to swap configs across
                 projects or scripts.
@@ -476,8 +566,8 @@ rect-rs preset delete my-desk</code></pre>
 
       <section id="agents" class="section">
         <div class="container">
-          <h2>Built for AI Agents</h2>
-          <p class="muted section-sub">
+          <h2 data-i18n="agents.heading">Built for AI Agents</h2>
+          <p class="muted section-sub" data-i18n-html="agents.sub">
             Every command supports <code>--json</code> and clean stderr-only
             diagnostics. Pair with the bundled
             <a
@@ -489,7 +579,7 @@ rect-rs preset delete my-desk</code></pre>
             so your coding agent can arrange windows reliably.
           </p>
           <div class="code-block">
-            <pre><code># 1. Observe open windows &amp; displays
+            <pre><code id="agents-code"># 1. Observe open windows &amp; displays
 rect-rs inspect --json
 
 # 2. Apply a 2D JSON spec over stdin (zero shell-quoting ambiguity)
@@ -520,21 +610,29 @@ EOF</code></pre>
 
     <footer class="footer">
       <div class="container footer-inner">
-        <span>rect-rs &middot; MIT License &middot; Built by Tyr Chen</span>
+        <span data-i18n="footer.copy"
+          >rect-rs &middot; MIT License &middot; Built by Tyr Chen</span
+        >
         <div class="footer-links">
-          <a href="https://github.com/tyrchen/rect-rs" target="_blank" rel="noopener"
+          <a
+            href="https://github.com/tyrchen/rect-rs"
+            target="_blank"
+            rel="noopener"
+            data-i18n="footer.repo"
             >Repository</a
           >
           <a
             href="https://github.com/tyrchen/rect-rs/releases"
             target="_blank"
             rel="noopener"
+            data-i18n="footer.releases"
             >Releases</a
           >
           <a
             href="https://github.com/tyrchen/rect-rs/issues"
             target="_blank"
             rel="noopener"
+            data-i18n="footer.issues"
             >Issues</a
           >
         </div>
