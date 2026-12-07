@@ -1,10 +1,8 @@
 [package]
 name = "rect-rs-core"
-description = """
-
-"""
-categories = ["development-tools"]
-keywords = []
+description = "Core layout IR, two-pass solver, window matcher, config/profiles/presets, history, and orchestration engine for rect-rs."
+categories = ["command-line-utilities", "os::macos-apis"]
+keywords = ["macos", "window-manager", "layout", "cli", "tiling"]
 version.workspace = true
 authors.workspace = true
 edition.workspace = true
@@ -13,6 +11,20 @@ documentation.workspace = true
 repository.workspace = true
 rust-version.workspace = true
 readme.workspace = true
+
+[dependencies]
+dirs.workspace = true
+jiff.workspace = true
+regex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+toml.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
 
 [lints]
 workspace = true

@@ -4,22 +4,76 @@ resolver = "3"
 
 [workspace.package]
 version = "0.1.0"
-authors = ["Your Name <YourName@yourdomain.com>"]
+authors = ["Tyr Chen <tyr.chen@gmail.com>"]
 edition = "2024"
 rust-version = "1.100"
 license = "MIT"
 documentation = "https://docs.rs/"
-repository = "https://github.com/TODO"
+repository = "https://github.com/tyrchen/rect-rs"
 readme = "README.md"
 
 [workspace.dependencies]
 anyhow = "1.0.105"
-tokio = { version = "1.54.1", features = ["rt", "rt-multi-thread", "macros"] }
+clap = { version = "4.6.10", features = ["derive", "env"] }
+dirs = "7.0.0"
+jiff = { version = "1.1.0", default-features = false, features = ["std", "serde"] }
+objc2 = "0.6.5"
+objc2-app-kit = { version = "0.3.2", default-features = false, features = [
+    "NSAccessibility",
+    "NSApplication",
+    "NSEvent",
+    "NSGraphics",
+    "NSRunningApplication",
+    "NSScreen",
+    "NSWorkspace",
+    "libc",
+    "objc2-core-foundation",
+] }
+objc2-application-services = { version = "0.3.2", default-features = false, features = [
+    "AXError",
+    "AXRoleConstants",
+    "AXUIElement",
+    "AXValue",
+    "AXValueConstants",
+    "HIServices",
+    "libc",
+] }
+objc2-core-foundation = { version = "0.3.2", default-features = false, features = [
+    "CFArray",
+    "CFBase",
+    "CFDictionary",
+    "CFNumber",
+    "CFString",
+    "CFCGTypes",
+] }
+objc2-core-graphics = { version = "0.3.2", default-features = false, features = [
+    "CGDirectDisplay",
+    "CGGeometry",
+    "CGWindow",
+    "CGWindowLevel",
+] }
+objc2-foundation = { version = "0.3.2", default-features = false, features = [
+    "NSArray",
+    "NSDictionary",
+    "NSGeometry",
+    "NSObject",
+    "NSString",
+    "NSValue",
+    "objc2-core-foundation",
+] }
+regex = "1.13.2"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.156"
+tempfile = "3.27.0"
+thiserror = "2.0.21"
+tokio = { version = "1.54.1", features = ["fs", "macros", "process", "rt-multi-thread", "time"] }
+toml = "1.2.3"
 tracing = "0.1.44"
 tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
 
 # workspace crates
 rect-rs-core = { path = "crates/core" }
+rect-rs-macos = { path = "crates/macos" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

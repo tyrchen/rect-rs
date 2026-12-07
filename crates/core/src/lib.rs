@@ -1,6 +1,18 @@
-//! Core library for rect-rs.
+//! Core pure-Rust library for `rect-rs`:
+//! layout IR, parsers (columns, center, JSON spec, 2D DSL), two-pass layout solver,
+//! configuration with profiles/presets/aliases, window matcher, undo history, and orchestration
+//! engine.
 
-/// Crate version, taken from `Cargo.toml` at compile time.
+pub mod config;
+pub mod engine;
+pub mod error;
+pub mod history;
+pub mod layout;
+pub mod matcher;
+pub mod model;
+pub mod platform;
+
+/// Crate version taken from `Cargo.toml` at compile time.
 ///
 /// # Examples
 ///

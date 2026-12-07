@@ -1,0 +1,44 @@
+[package]
+name = "rect-rs-macos"
+description = "Isolated macOS Accessibility, CoreGraphics, and AppKit platform adapter for rect-rs."
+categories = ["os::macos-apis"]
+keywords = ["macos", "accessibility", "axuielement", "window-manager"]
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+license.workspace = true
+documentation.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+readme.workspace = true
+
+[dependencies]
+rect-rs-core.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2.workspace = true
+objc2-app-kit.workspace = true
+objc2-application-services.workspace = true
+objc2-core-foundation.workspace = true
+objc2-core-graphics.workspace = true
+objc2-foundation.workspace = true
+
+# FFI boundary crate: unsafe is isolated strictly to C/ObjC framework calls here,
+# while rect-rs-core and rect-rs CLI enforce #![forbid(unsafe_code)].
+[lints.rust]
+unsafe_code = "allow"
+unsafe_op_in_unsafe_fn = "deny"
+missing_docs = "warn"
+missing_debug_implementations = "warn"
+rust_2024_compatibility = { level = "warn", priority = -1 }
+
+[lints.clippy]
+dbg_macro = "warn"
+expect_used = "warn"
+print_stderr = "warn"
+print_stdout = "warn"
+todo = "warn"
+unimplemented = "warn"
+unwrap_used = "warn"
