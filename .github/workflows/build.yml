@@ -43,4 +43,5 @@ jobs:
       - name: Execute doc tests
         run: cargo test --workspace --all-features --doc
       - name: Check dependencies (advisories, licenses, bans, sources)
+        if: runner.os == 'Linux'
         uses: EmbarkStudios/cargo-deny-action@v2
