@@ -5,7 +5,7 @@
   const I18N = {
     en: {
       meta: {
-        title: "rect-rs — Declarative macOS Multi-Window Layout CLI",
+        title: "rect — Declarative macOS Multi-Window Layout CLI",
         description:
           "Declarative, daemonless, agent-first macOS multi-window layout CLI written in Rust. Tile, center, 2D DSL, profiles, presets, JSON feedback loop, and instant undo.",
       },
@@ -25,7 +25,7 @@
         title:
           "Declarative macOS<br />multi-window layouts<br />in one command.",
         lead:
-          "<strong>rect-rs</strong> is a daemonless, zero-SIP, agent-first CLI for arranging macOS application windows. Describe horizontal ratios, 2D grids, profiles, and multi-screen presets — inspect actual vs. requested coordinates in JSON, or roll back with one-shot <code>undo</code>.",
+          "<strong>rect</strong> is a daemonless, zero-SIP, agent-first CLI for arranging macOS application windows. Describe horizontal ratios, 2D grids, profiles, and multi-screen presets — inspect actual vs. requested coordinates in JSON, or roll back with one-shot <code>undo</code>.",
         ctaDownload: "Download Latest Release",
         ctaGuide: "Read Quick Start",
       },
@@ -78,7 +78,7 @@
         heading: "Install & First-Time Setup",
         step1Title: "1. Install the signed macOS binary",
         step1Body:
-          "Downloads the matching signed release tarball, verifies its SHA-256 checksum and code signature, and installs to <code>~/.local/bin/rect-rs</code>.",
+          "Downloads the matching signed release tarball, verifies its SHA-256 checksum and code signature, and installs to <code>~/.local/bin/rect</code>.",
         fromSource: "Or build from source with Rust 2024:",
         step2Title: "2. Grant Accessibility permission",
         step2Body:
@@ -86,10 +86,10 @@
         step2Tip:
           "Go to <strong>System Settings &rarr; Privacy &amp; Security &rarr; Accessibility</strong> and toggle your terminal app on.",
         step2Code: `# Verify permission (triggers macOS Settings prompt if needed)
-rect-rs doctor --prompt
+rect doctor --prompt
 
-# Generate starter ~/.config/rect-rs/config.toml
-rect-rs config init`,
+# Generate starter ~/.config/rect/config.toml
+rect config init`,
       },
       usage: {
         heading: "Everyday Commands",
@@ -113,67 +113,67 @@ rect-rs config init`,
         cmdProfile: "Inspect configured profiles and active defaults.",
         cmdUndo: "Restore window frames from the 20-step snapshot stack.",
         code1: `# Equal 3-column split (left to right)
-rect-rs tile chrome ghostty axon
+rect tile chrome ghostty axon
 
 # Center Ghostty at 50%; Chrome & Safari split remaining 50%
-rect-rs tile chrome ghostty:50% safari
+rect tile chrome ghostty:50% safari
 
 # Equivalent weight syntax (1 : 2 : 1)
-rect-rs tile chrome:1 ghostty:2 safari:1
+rect tile chrome:1 ghostty:2 safari:1
 
 # Center sugar (compiles to the same Layout IR)
-rect-rs center ghostty 50% --sides chrome safari
+rect center ghostty 50% --sides chrome safari
 
 # Empty placeholder \`_\`: center Ghostty at 60% alone
-rect-rs tile _ ghostty:60% _`,
+rect tile _ ghostty:60% _`,
         code2: `# Compact 2D DSL: \`|\` = horizontal row, \`/\` = vertical col
-rect-rs apply --dsl 'ghostty:60% | (chrome / safari)'
+rect apply --dsl 'ghostty:60% | (chrome / safari)'
 
 # Target specific window by Z-order, title regex, or CGWindowID
-rect-rs tile 'chrome[title~="GitHub"]' ghostty:50% 'chrome#2'
-rect-rs tile id:70880 ghostty
+rect tile 'chrome[title~="GitHub"]' ghostty:50% 'chrome#2'
+rect tile id:70880 ghostty
 
 # Preview without moving windows
-rect-rs tile chrome ghostty axon --dry-run --json
+rect tile chrome ghostty axon --dry-run --json
 
 # Roll back the last 1 (or N) layouts
-rect-rs undo
-rect-rs undo --steps 2`,
+rect undo
+rect undo --steps 2`,
       },
       config: {
         heading:
-          "Profiles &amp; Presets (<code>~/.config/rect-rs/config.toml</code>)",
+          "Profiles &amp; Presets (<code>~/.config/rect/config.toml</code>)",
         sub:
           "Configure missing-window policies (<code>keep-slot</code>, <code>reflow</code>, <code>launch</code>, <code>error</code>), spacing, and target displays globally, per profile, or per preset. Precedence: <strong>CLI flags &gt; Preset / Spec &gt; Profile &gt; [defaults]</strong>.",
         sampleTitle: "Sample Configuration",
         workflowTitle: "Working with Profiles & Presets",
         tip:
-          "<strong>Tip:</strong> Set <code>RECT_RS_CONFIG</code> or pass <code>--config /path/to/config.toml</code> to swap configs across projects or scripts.",
+          "<strong>Tip:</strong> Set <code>RECT_CONFIG</code> or pass <code>--config /path/to/config.toml</code> to swap configs across projects or scripts.",
         code: `# List configured profiles & presets
-rect-rs profile list
-rect-rs preset list
+rect profile list
+rect preset list
 
 # Invoke preset via short alias \`p\`
-rect-rs p focus-term
+rect p focus-term
 
 # Override a preset's profile on the fly
-rect-rs p focus-term --profile strict --dry-run
+rect p focus-term --profile strict --dry-run
 
 # Reverse-capture your current screen into a preset
-rect-rs preset capture my-desk --profile reflow
+rect preset capture my-desk --profile reflow
 
 # Delete a saved preset
-rect-rs preset delete my-desk`,
+rect preset delete my-desk`,
       },
       agents: {
         heading: "Built for AI Agents",
         sub:
-          'Every command supports <code>--json</code> and clean stderr-only diagnostics. Pair with the bundled <a href="https://github.com/tyrchen/rect-rs/blob/master/skills/rect-rs/SKILL.md" target="_blank" rel="noopener"><code>skills/rect-rs/SKILL.md</code></a> so your coding agent can arrange windows reliably.',
+          'Every command supports <code>--json</code> and clean stderr-only diagnostics. Pair with the bundled <a href="https://github.com/tyrchen/rect-rs/blob/master/skills/rect/SKILL.md" target="_blank" rel="noopener"><code>skills/rect/SKILL.md</code></a> so your coding agent can arrange windows reliably.',
         code: `# 1. Observe open windows & displays
-rect-rs inspect --json
+rect inspect --json
 
 # 2. Apply a 2D JSON spec over stdin (zero shell-quoting ambiguity)
-rect-rs apply --spec - --json <<'EOF'
+rect apply --spec - --json <<'EOF'
 {
   "screen": "main",
   "gap": 8,
@@ -195,7 +195,7 @@ rect-rs apply --spec - --json <<'EOF'
 EOF`,
       },
       footer: {
-        copy: "rect-rs · MIT License · Built by Tyr Chen",
+        copy: "rect · MIT License · Built by Tyr Chen",
         repo: "Repository",
         releases: "Releases",
         issues: "Issues",
@@ -204,7 +204,7 @@ EOF`,
 
     zh: {
       meta: {
-        title: "rect-rs — 基于 Rust 的 macOS 声明式多窗口布局 CLI",
+        title: "rect — 基于 Rust 的 macOS 声明式多窗口布局 CLI",
         description:
           "纯 Rust 编写的无常驻、免关 SIP、面向 Agent 与终端用户的 macOS 声明式多窗口布局 CLI：支持横向比例、二维网格 DSL、Profiles / Presets、JSON 观测预演闭环与一键 Undo。",
       },
@@ -223,7 +223,7 @@ EOF`,
         pill: "macOS · 纯 Rust · Developer ID 已签名",
         title: "一条命令，<br />声明式编排 macOS<br />多应用窗口布局。",
         lead:
-          "<strong>rect-rs</strong> 是一款无后台常驻、无需关闭 SIP、面向终端用户与 AI Agent 的 macOS 窗口布局 CLI。支持横向比例、二维网格、Profile 策略与多屏 Preset，全程支持 JSON 观测与偏差回报，并可一键 <code>undo</code> 还原。",
+          "<strong>rect</strong> 是一款无后台常驻、无需关闭 SIP、面向终端用户与 AI Agent 的 macOS 窗口布局 CLI。支持横向比例、二维网格、Profile 策略与多屏 Preset，全程支持 JSON 观测与偏差回报，并可一键 <code>undo</code> 还原。",
         ctaDownload: "下载最新版本",
         ctaGuide: "快速上手",
       },
@@ -276,7 +276,7 @@ EOF`,
         heading: "安装与首次授权",
         step1Title: "1. 一键安装已签名 macOS 二进制",
         step1Body:
-          "自动下载匹配当前架构的签名压缩包、校验 SHA-256 与代码签名，并安装至 <code>~/.local/bin/rect-rs</code>。",
+          "自动下载匹配当前架构的签名压缩包、校验 SHA-256 与代码签名，并安装至 <code>~/.local/bin/rect</code>。",
         fromSource: "或通过 Rust 2024 从源码编译安装：",
         step2Title: "2. 授予 macOS 辅助功能权限",
         step2Body:
@@ -284,10 +284,10 @@ EOF`,
         step2Tip:
           "打开 <strong>系统设置 &rarr; 隐私与安全性 &rarr; 辅助功能</strong>，勾选你所使用的终端应用。",
         step2Code: `# 检查辅助功能权限（未授权时自动弹出系统设置提示）
-rect-rs doctor --prompt
+rect doctor --prompt
 
-# 生成带示例 Profile / Preset 的默认配置 ~/.config/rect-rs/config.toml
-rect-rs config init`,
+# 生成带示例 Profile / Preset 的默认配置 ~/.config/rect/config.toml
+rect config init`,
       },
       usage: {
         heading: "常用命令",
@@ -308,67 +308,67 @@ rect-rs config init`,
         cmdProfile: "列出或查看配置好的 Profile 策略与默认设置。",
         cmdUndo: "从最近 20 步快照栈一键恢复历史窗口位置与尺寸。",
         code1: `# 三等分：从左到右均分 Chrome / Ghostty / Axon
-rect-rs tile chrome ghostty axon
+rect tile chrome ghostty axon
 
 # 混合比例：Ghostty 居中占 50%，Chrome 和 Safari 平分两侧剩余空间
-rect-rs tile chrome ghostty:50% safari
+rect tile chrome ghostty:50% safari
 
 # 等价权重写法（1 : 2 : 1）
-rect-rs tile chrome:1 ghostty:2 safari:1
+rect tile chrome:1 ghostty:2 safari:1
 
 # 居中聚焦语法糖（编译到同一套 Layout IR）
-rect-rs center ghostty 50% --sides chrome safari
+rect center ghostty 50% --sides chrome safari
 
 # 留白占位符 \`_\`：Ghostty 单独居中占 60%
-rect-rs tile _ ghostty:60% _`,
+rect tile _ ghostty:60% _`,
         code2: `# 紧凑二维 DSL：\`|\` 为横向切分，\`/\` 为纵向切分
-rect-rs apply --dsl 'ghostty:60% | (chrome / safari)'
+rect apply --dsl 'ghostty:60% | (chrome / safari)'
 
 # 按 Z-order 序号、标题正则或 CGWindowID 精确选窗
-rect-rs tile 'chrome[title~="GitHub"]' ghostty:50% 'chrome#2'
-rect-rs tile id:70880 ghostty
+rect tile 'chrome[title~="GitHub"]' ghostty:50% 'chrome#2'
+rect tile id:70880 ghostty
 
 # 预演目标坐标，不实际移动窗口
-rect-rs tile chrome ghostty axon --dry-run --json
+rect tile chrome ghostty axon --dry-run --json
 
 # 回滚最近 1 步（或 N 步）布局操作
-rect-rs undo
-rect-rs undo --steps 2`,
+rect undo
+rect undo --steps 2`,
       },
       config: {
         heading:
-          "Profile 与 Preset 配置（<code>~/.config/rect-rs/config.toml</code>）",
+          "Profile 与 Preset 配置（<code>~/.config/rect/config.toml</code>）",
         sub:
           "可在全局默认、Profile 或单个 Preset 中自由配置缺窗策略（<code>keep-slot</code> / <code>reflow</code> / <code>launch</code> / <code>error</code>）、间距与目标屏幕。生效优先级：<strong>命令行参数 &gt; Preset / Spec &gt; Profile &gt; [defaults]</strong>。",
         sampleTitle: "配置示例",
         workflowTitle: "Profile 与 Preset 日常操作",
         tip:
-          "<strong>提示：</strong> 可通过环境变量 <code>RECT_RS_CONFIG</code> 或 <code>--config /path/to/config.toml</code> 在不同项目或脚本间切换配置文件。",
+          "<strong>提示：</strong> 可通过环境变量 <code>RECT_CONFIG</code> 或 <code>--config /path/to/config.toml</code> 在不同项目或脚本间切换配置文件。",
         code: `# 查看已配置的 Profile 与 Preset
-rect-rs profile list
-rect-rs preset list
+rect profile list
+rect preset list
 
 # 使用短别名 \`p\` 一键切换布局
-rect-rs p focus-term
+rect p focus-term
 
 # 执行 Preset 时临时切换为其他 Profile 并预演
-rect-rs p focus-term --profile strict --dry-run
+rect p focus-term --profile strict --dry-run
 
 # 从当前屏幕窗口排布反推比例并保存为新 Preset
-rect-rs preset capture my-desk --profile reflow
+rect preset capture my-desk --profile reflow
 
 # 删除指定 Preset
-rect-rs preset delete my-desk`,
+rect preset delete my-desk`,
       },
       agents: {
         heading: "为 AI Agent 原生设计",
         sub:
-          '所有命令均支持 <code>--json</code> 输出，诊断日志严格输出至 stderr。搭配仓库内置的 <a href="https://github.com/tyrchen/rect-rs/blob/master/skills/rect-rs/SKILL.md" target="_blank" rel="noopener"><code>skills/rect-rs/SKILL.md</code></a> 即可让 Coding Agent 稳定可靠地编排多窗口桌面。',
+          '所有命令均支持 <code>--json</code> 输出，诊断日志严格输出至 stderr。搭配仓库内置的 <a href="https://github.com/tyrchen/rect-rs/blob/master/skills/rect/SKILL.md" target="_blank" rel="noopener"><code>skills/rect/SKILL.md</code></a> 即可让 Coding Agent 稳定可靠地编排多窗口桌面。',
         code: `# 1. 观测当前所有显示器与窗口
-rect-rs inspect --json
+rect inspect --json
 
 # 2. 通过 stdin 传入 JSON Spec 执行二维布局（零转义歧义）
-rect-rs apply --spec - --json <<'EOF'
+rect apply --spec - --json <<'EOF'
 {
   "screen": "main",
   "gap": 8,
@@ -390,7 +390,7 @@ rect-rs apply --spec - --json <<'EOF'
 EOF`,
       },
       footer: {
-        copy: "rect-rs · MIT 协议 · 由 Tyr Chen 构建",
+        copy: "rect · MIT 协议 · 由 Tyr Chen 构建",
         repo: "源码仓库",
         releases: "版本发布",
         issues: "问题反馈",
@@ -480,7 +480,7 @@ EOF`,
   function buildDemos() {
     return {
       tri: {
-        command: "rect-rs tile chrome ghostty axon",
+        command: "rect tile chrome ghostty axon",
         cols: "1fr 1fr 1fr",
         tiles: [
           { cls: "tile-chrome", title: "Google Chrome", meta: t("demo.metaAuto33") },
@@ -489,7 +489,7 @@ EOF`,
         ],
       },
       center: {
-        command: "rect-rs tile chrome ghostty:50% safari",
+        command: "rect tile chrome ghostty:50% safari",
         cols: "1fr 2fr 1fr",
         tiles: [
           { cls: "tile-chrome", title: "Google Chrome", meta: t("demo.metaAuto25") },
@@ -498,12 +498,12 @@ EOF`,
         ],
       },
       dsl: {
-        command: "rect-rs apply --dsl 'ghostty:60% | (chrome / safari)'",
+        command: "rect apply --dsl 'ghostty:60% | (chrome / safari)'",
         cols: "3fr 2fr",
         nested: true,
       },
       solo: {
-        command: "rect-rs tile _ ghostty:60% _",
+        command: "rect tile _ ghostty:60% _",
         cols: "1fr 3fr 1fr",
         tiles: [
           { cls: "tile-empty", title: "_", meta: t("demo.metaEmpty20") },

@@ -59,7 +59,7 @@ impl Platform for MacosPlatform {
                  `{target}`."
             ));
             hints.push(
-                "Tip: re-run `rect-rs doctor --prompt` to trigger the macOS authorization dialog."
+                "Tip: re-run `rect doctor --prompt` to trigger the macOS authorization dialog."
                     .to_owned(),
             );
         }
@@ -91,8 +91,7 @@ impl Platform for MacosPlatform {
     fn list_windows(&self, include_all: bool) -> Result<Vec<WindowInfo>> {
         if !ax::is_process_trusted(false) {
             return Err(rect_rs_core::error::RectError::PermissionDenied(
-                "grant Accessibility permission to your terminal app (run `rect-rs doctor \
-                 --prompt`)"
+                "grant Accessibility permission to your terminal app (run `rect doctor --prompt`)"
                     .to_owned(),
             ));
         }
@@ -109,8 +108,7 @@ impl Platform for MacosPlatform {
     ) -> Result<MoveResult> {
         if !ax::is_process_trusted(false) {
             return Err(rect_rs_core::error::RectError::PermissionDenied(
-                "grant Accessibility permission to your terminal app (run `rect-rs doctor \
-                 --prompt`)"
+                "grant Accessibility permission to your terminal app (run `rect doctor --prompt`)"
                     .to_owned(),
             ));
         }

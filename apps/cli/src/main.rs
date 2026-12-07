@@ -1,4 +1,4 @@
-//! CLI entry point for `rect-rs`.
+//! CLI entry point for `rect`.
 
 mod cli;
 mod output;
@@ -24,8 +24,8 @@ use tracing_subscriber::EnvFilter;
 
 use crate::cli::{Cli, Command, ConfigAction, PresetAction, PresetRunArgs, ProfileAction};
 
-const STARTER_CONFIG_TOML: &str = r#"# rect-rs configuration
-# Location: ~/.config/rect-rs/config.toml (override with --config or RECT_RS_CONFIG)
+const STARTER_CONFIG_TOML: &str = r#"# rect configuration
+# Location: ~/.config/rect/config.toml (override with --config or RECT_CONFIG)
 
 [defaults]
 screen = "main"
@@ -107,7 +107,7 @@ async fn main() {
 
 fn init_tracing(verbose: bool) {
     let filter = if verbose {
-        EnvFilter::new("rect_rs=debug,rect_rs_core=debug,rect_rs_macos=debug")
+        EnvFilter::new("rect=debug,rect_rs_core=debug,rect_rs_macos=debug")
     } else {
         EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new("warn"))
     };

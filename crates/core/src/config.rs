@@ -15,10 +15,16 @@ use crate::{
 };
 
 /// Environment variable overriding the configuration file path.
-pub const CONFIG_PATH_ENV: &str = "RECT_RS_CONFIG";
+pub const CONFIG_PATH_ENV: &str = "RECT_CONFIG";
+
+/// Legacy environment variable alias for configuration file path.
+pub const LEGACY_CONFIG_PATH_ENV: &str = "RECT_RS_CONFIG";
 
 /// Environment variable overriding the state directory (for undo history).
-pub const STATE_DIR_ENV: &str = "RECT_RS_STATE_DIR";
+pub const STATE_DIR_ENV: &str = "RECT_STATE_DIR";
+
+/// Legacy environment variable alias for state directory.
+pub const LEGACY_STATE_DIR_ENV: &str = "RECT_RS_STATE_DIR";
 
 /// Default gap between adjacent windows in points.
 pub const DEFAULT_GAP: f64 = 8.0;
@@ -341,32 +347,36 @@ impl Config {
         Ok(opts)
     }
 
-    /// Resolve a default config file path (`$RECT_RS_CONFIG` or `~/.config/rect-rs/config.toml`).
+    /// Resolve a default config file path (`$RECT_CONFIG` or `~/.config/rect/config.toml`).
     #[must_use]
     pub fn default_config_path() -> PathBuf {
-        if let Ok(custom) = std::env::var(CONFIG_PATH_ENV)
-            && !custom.trim().is_empty()
-        {
-            return PathBuf::from(custom);
+        for var in [CONFIG_PATH_ENV, LEGACY_CONFIG_PATH_ENV] {
+            if let Ok(custom) = std::env::var(var)
+                && !custom.trim().is_empty()
+            {
+                return PathBuf::from(custom);
+            }
         }
         if let Some(home) = dirs::home_dir() {
-            return home.join(".config").join("rect-rs").join("config.toml");
+            return home.join(".config").join("rect").join("config.toml");
         }
-        PathBuf::from("rect-rs.toml")
+        PathBuf::from("rect.toml")
     }
 
-    /// Resolve the default state directory (`$RECT_RS_STATE_DIR` or `~/.local/state/rect-rs`).
+    /// Resolve the default state directory (`$RECT_STATE_DIR` or `~/.local/state/rect`).
     #[must_use]
     pub fn default_state_dir() -> PathBuf {
-        if let Ok(custom) = std::env::var(STATE_DIR_ENV)
-            && !custom.trim().is_empty()
-        {
-            return PathBuf::from(custom);
+        for var in [STATE_DIR_ENV, LEGACY_STATE_DIR_ENV] {
+            if let Ok(custom) = std::env::var(var)
+                && !custom.trim().is_empty()
+            {
+                return PathBuf::from(custom);
+            }
         }
         if let Some(home) = dirs::home_dir() {
-            return home.join(".local").join("state").join("rect-rs");
+            return home.join(".local").join("state").join("rect");
         }
-        PathBuf::from(".rect-rs-state")
+        PathBuf::from(".rect-state")
     }
 
     /// Load configuration from `path`. Returns [`Config::default()`] when the file does not exist.

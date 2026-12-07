@@ -2,10 +2,10 @@
 set -eu
 
 REPO="tyrchen/rect-rs"
-INSTALL_DIR="${RECT_RS_INSTALL_DIR:-$HOME/.local/bin}"
+INSTALL_DIR="${RECT_INSTALL_DIR:-$HOME/.local/bin}"
 
 if [ "$(uname -s)" != "Darwin" ]; then
-  echo "error: rect-rs only supports macOS (Darwin)." >&2
+  echo "error: rect only supports macOS (Darwin)." >&2
   exit 1
 fi
 
@@ -16,7 +16,7 @@ case "$ARCH" in
   *)             TARGET="universal-apple-darwin" ;;
 esac
 
-TAG="${RECT_RS_VERSION:-}"
+TAG="${RECT_VERSION:-}"
 if [ -z "$TAG" ]; then
   TAG="$(curl -fsSL "https://api.github.com/repos/${REPO}/releases/latest" \
     | sed -n 's/.*"tag_name"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' \
@@ -28,7 +28,7 @@ if [ -z "$TAG" ]; then
   exit 1
 fi
 
-ARCHIVE="rect-rs-${TAG}-${TARGET}.tar.gz"
+ARCHIVE="rect-${TAG}-${TARGET}.tar.gz"
 BASE_URL="https://github.com/${REPO}/releases/download/${TAG}"
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
@@ -52,16 +52,16 @@ fi
 
 tar -xzf "${TMP_DIR}/${ARCHIVE}" -C "${TMP_DIR}"
 mkdir -p "${INSTALL_DIR}"
-install -m 755 "${TMP_DIR}/rect-rs" "${INSTALL_DIR}/rect-rs"
+install -m 755 "${TMP_DIR}/rect" "${INSTALL_DIR}/rect"
 
 if command -v codesign >/dev/null 2>&1; then
-  codesign --verify --strict "${INSTALL_DIR}/rect-rs" && echo "Verified macOS code signature."
+  codesign --verify --strict "${INSTALL_DIR}/rect" && echo "Verified macOS code signature."
 fi
 
 echo ""
-echo "Installed rect-rs ${TAG} to ${INSTALL_DIR}/rect-rs"
+echo "Installed rect ${TAG} to ${INSTALL_DIR}/rect"
 case ":${PATH}:" in
   *":${INSTALL_DIR}:"*) ;;
   *) echo "Add to PATH: export PATH=\"${INSTALL_DIR}:\$PATH\"" ;;
 esac
-echo "Next step: run 'rect-rs doctor --prompt' to verify macOS Accessibility permission."
+echo "Next step: run 'rect doctor --prompt' to verify macOS Accessibility permission."

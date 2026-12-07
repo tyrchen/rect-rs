@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>rect-rs — Declarative macOS Multi-Window Layout CLI</title>
+    <title>rect — Declarative macOS Multi-Window Layout CLI</title>
     <meta
       name="description"
       content="Declarative, daemonless, agent-first macOS multi-window layout CLI written in Rust. Tile, center, 2D DSL, profiles, presets, JSON feedback loop, and instant undo."
@@ -15,7 +15,7 @@
       <div class="container nav-inner">
         <a class="brand" href="#top">
           <span class="brand-mark" aria-hidden="true"></span>
-          <span>rect-rs</span>
+          <span>rect</span>
         </a>
         <nav class="nav-links" aria-label="Primary">
           <a href="#install" data-i18n="nav.install">Install</a>
@@ -54,7 +54,7 @@
               in one command.
             </h1>
             <p class="lead" data-i18n-html="hero.lead">
-              <strong>rect-rs</strong> is a daemonless, zero-SIP, agent-first CLI
+              <strong>rect</strong> is a daemonless, zero-SIP, agent-first CLI
               for arranging macOS application windows. Describe horizontal ratios,
               2D grids, profiles, and multi-screen presets — inspect actual vs.
               requested coordinates in JSON, or roll back with one-shot
@@ -131,19 +131,19 @@
             </div>
             <div class="demo-screen">
               <div class="menubar">
-                <span>&#63743; rect-rs</span>
+                <span>&#63743; rect</span>
                 <span id="demo-dim">5120 &times; 1440 &middot; ax-top-left</span>
               </div>
               <div id="demo-stage" class="stage stage-tri"></div>
             </div>
             <div class="demo-cmd">
               <span class="prompt">$</span>
-              <code id="demo-command">rect-rs tile chrome ghostty axon</code>
+              <code id="demo-command">rect tile chrome ghostty axon</code>
               <button
                 id="demo-copy"
                 class="copy-btn"
                 type="button"
-                data-copy="rect-rs tile chrome ghostty axon"
+                data-copy="rect tile chrome ghostty axon"
                 data-i18n="common.copy"
               >
                 Copy
@@ -208,7 +208,7 @@
               </p>
             </div>
             <div class="release-meta">
-              <span id="release-tag" class="badge">v0.1.0</span>
+              <span id="release-tag" class="badge">v0.1.1</span>
               <span id="release-date" class="muted" data-i18n="release.loading"
                 >Loading latest release...</span
               >
@@ -297,7 +297,7 @@
               <p class="muted" data-i18n-html="install.step1Body">
                 Downloads the matching signed release tarball, verifies its
                 SHA-256 checksum and code signature, and installs to
-                <code>~/.local/bin/rect-rs</code>.
+                <code>~/.local/bin/rect</code>.
               </p>
               <div class="code-block">
                 <pre><code>curl -fsSL https://tyrchen.github.io/rect-rs/install.sh | sh</code></pre>
@@ -341,14 +341,14 @@
               </p>
               <div class="code-block">
                 <pre><code id="install-step2-code"># Verify permission (triggers macOS Settings prompt if needed)
-rect-rs doctor --prompt
+rect doctor --prompt
 
-# Generate starter ~/.config/rect-rs/config.toml
-rect-rs config init</code></pre>
+# Generate starter ~/.config/rect/config.toml
+rect config init</code></pre>
                 <button
                   class="copy-btn"
                   type="button"
-                  data-copy="rect-rs doctor --prompt && rect-rs config init"
+                  data-copy="rect doctor --prompt && rect config init"
                   data-i18n="common.copy"
                 >
                   Copy
@@ -379,19 +379,19 @@ rect-rs config init</code></pre>
               <h3 data-i18n="usage.card1Title">Horizontal Tiling &amp; Center Focus</h3>
               <div class="code-block">
                 <pre><code id="usage-code-1"># Equal 3-column split (left to right)
-rect-rs tile chrome ghostty axon
+rect tile chrome ghostty axon
 
 # Center Ghostty at 50%; Chrome &amp; Safari split remaining 50%
-rect-rs tile chrome ghostty:50% safari
+rect tile chrome ghostty:50% safari
 
 # Equivalent weight syntax (1 : 2 : 1)
-rect-rs tile chrome:1 ghostty:2 safari:1
+rect tile chrome:1 ghostty:2 safari:1
 
 # Center sugar (compiles to the same Layout IR)
-rect-rs center ghostty 50% --sides chrome safari
+rect center ghostty 50% --sides chrome safari
 
 # Empty placeholder `_`: center Ghostty at 60% alone
-rect-rs tile _ ghostty:60% _</code></pre>
+rect tile _ ghostty:60% _</code></pre>
               </div>
             </div>
 
@@ -399,18 +399,18 @@ rect-rs tile _ ghostty:60% _</code></pre>
               <h3 data-i18n="usage.card2Title">2D Layouts, Selectors &amp; Undo</h3>
               <div class="code-block">
                 <pre><code id="usage-code-2"># Compact 2D DSL: `|` = horizontal row, `/` = vertical col
-rect-rs apply --dsl 'ghostty:60% | (chrome / safari)'
+rect apply --dsl 'ghostty:60% | (chrome / safari)'
 
 # Target specific window by Z-order, title regex, or CGWindowID
-rect-rs tile 'chrome[title~="GitHub"]' ghostty:50% 'chrome#2'
-rect-rs tile id:70880 ghostty
+rect tile 'chrome[title~="GitHub"]' ghostty:50% 'chrome#2'
+rect tile id:70880 ghostty
 
 # Preview without moving windows
-rect-rs tile chrome ghostty axon --dry-run --json
+rect tile chrome ghostty axon --dry-run --json
 
 # Roll back the last 1 (or N) layouts
-rect-rs undo
-rect-rs undo --steps 2</code></pre>
+rect undo
+rect undo --steps 2</code></pre>
               </div>
             </div>
           </div>
@@ -427,49 +427,49 @@ rect-rs undo --steps 2</code></pre>
                 </thead>
                 <tbody>
                   <tr>
-                    <td><code>rect-rs doctor [--prompt] [--json]</code></td>
+                    <td><code>rect doctor [--prompt] [--json]</code></td>
                     <td data-i18n="usage.cmdDoctor">
                       Check Accessibility trust, displays, assistive-tech flags, and config path.
                     </td>
                   </tr>
                   <tr>
-                    <td><code>rect-rs inspect [--screen SEL] [--all-windows] [--json]</code></td>
+                    <td><code>rect inspect [--screen SEL] [--all-windows] [--json]</code></td>
                     <td data-i18n="usage.cmdInspect">
                       List displays and open windows on the current Space in AX top-left coordinates.
                     </td>
                   </tr>
                   <tr>
-                    <td><code>rect-rs tile &lt;ITEMS...&gt;</code></td>
+                    <td><code>rect tile &lt;ITEMS...&gt;</code></td>
                     <td data-i18n-html="usage.cmdTile">
                       Arrange windows left-to-right with <code>%</code>, <code>px</code>, weights, or <code>_</code> placeholders.
                     </td>
                   </tr>
                   <tr>
-                    <td><code>rect-rs center &lt;APP&gt; &lt;SIZE&gt; [--sides ...]</code></td>
+                    <td><code>rect center &lt;APP&gt; &lt;SIZE&gt; [--sides ...]</code></td>
                     <td data-i18n="usage.cmdCenter">
                       Center one window with optional flanking apps.
                     </td>
                   </tr>
                   <tr>
-                    <td><code>rect-rs apply (--spec PATH|- | --dsl EXPR)</code></td>
+                    <td><code>rect apply (--spec PATH|- | --dsl EXPR)</code></td>
                     <td data-i18n="usage.cmdApply">
                       Apply arbitrary 2D or multi-screen JSON specs or compact DSL expressions.
                     </td>
                   </tr>
                   <tr>
-                    <td><code>rect-rs preset &lt;NAME&gt;</code> (<span data-i18n="usage.alias">alias</span> <code>p</code>)</td>
+                    <td><code>rect preset &lt;NAME&gt;</code> (<span data-i18n="usage.alias">alias</span> <code>p</code>)</td>
                     <td data-i18n-html="usage.cmdPreset">
                       Invoke a preset; also supports <code>list</code>, <code>show</code>, <code>capture</code>, <code>delete</code>.
                     </td>
                   </tr>
                   <tr>
-                    <td><code>rect-rs profile (list | show &lt;NAME&gt;)</code></td>
+                    <td><code>rect profile (list | show &lt;NAME&gt;)</code></td>
                     <td data-i18n="usage.cmdProfile">
                       Inspect configured profiles and active defaults.
                     </td>
                   </tr>
                   <tr>
-                    <td><code>rect-rs undo [--steps N] [--dry-run] [--json]</code></td>
+                    <td><code>rect undo [--steps N] [--dry-run] [--json]</code></td>
                     <td data-i18n="usage.cmdUndo">
                       Restore window frames from the 20-step snapshot stack.
                     </td>
@@ -484,7 +484,7 @@ rect-rs undo --steps 2</code></pre>
       <section id="config" class="section section-alt">
         <div class="container">
           <h2 data-i18n-html="config.heading">
-            Profiles &amp; Presets (<code>~/.config/rect-rs/config.toml</code>)
+            Profiles &amp; Presets (<code>~/.config/rect/config.toml</code>)
           </h2>
           <p class="muted section-sub" data-i18n-html="config.sub">
             Configure missing-window policies (<code>keep-slot</code>,
@@ -539,23 +539,23 @@ columns = ["slack", "notes"]</code></pre>
               <h3 data-i18n="config.workflowTitle">Working with Profiles &amp; Presets</h3>
               <div class="code-block">
                 <pre><code id="config-code"># List configured profiles &amp; presets
-rect-rs profile list
-rect-rs preset list
+rect profile list
+rect preset list
 
 # Invoke preset via short alias `p`
-rect-rs p focus-term
+rect p focus-term
 
 # Override a preset's profile on the fly
-rect-rs p focus-term --profile strict --dry-run
+rect p focus-term --profile strict --dry-run
 
 # Reverse-capture your current screen into a preset
-rect-rs preset capture my-desk --profile reflow
+rect preset capture my-desk --profile reflow
 
 # Delete a saved preset
-rect-rs preset delete my-desk</code></pre>
+rect preset delete my-desk</code></pre>
               </div>
               <div class="callout" data-i18n-html="config.tip">
-                <strong>Tip:</strong> Set <code>RECT_RS_CONFIG</code> or pass
+                <strong>Tip:</strong> Set <code>RECT_CONFIG</code> or pass
                 <code>--config /path/to/config.toml</code> to swap configs across
                 projects or scripts.
               </div>
@@ -571,19 +571,19 @@ rect-rs preset delete my-desk</code></pre>
             Every command supports <code>--json</code> and clean stderr-only
             diagnostics. Pair with the bundled
             <a
-              href="https://github.com/tyrchen/rect-rs/blob/master/skills/rect-rs/SKILL.md"
+              href="https://github.com/tyrchen/rect-rs/blob/master/skills/rect/SKILL.md"
               target="_blank"
               rel="noopener"
-              ><code>skills/rect-rs/SKILL.md</code></a
+              ><code>skills/rect/SKILL.md</code></a
             >
             so your coding agent can arrange windows reliably.
           </p>
           <div class="code-block">
             <pre><code id="agents-code"># 1. Observe open windows &amp; displays
-rect-rs inspect --json
+rect inspect --json
 
 # 2. Apply a 2D JSON spec over stdin (zero shell-quoting ambiguity)
-rect-rs apply --spec - --json &lt;&lt;'EOF'
+rect apply --spec - --json &lt;&lt;'EOF'
 {
   "screen": "main",
   "gap": 8,
@@ -611,7 +611,7 @@ EOF</code></pre>
     <footer class="footer">
       <div class="container footer-inner">
         <span data-i18n="footer.copy"
-          >rect-rs &middot; MIT License &middot; Built by Tyr Chen</span
+          >rect &middot; MIT License &middot; Built by Tyr Chen</span
         >
         <div class="footer-links">
           <a

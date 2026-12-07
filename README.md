@@ -1,4 +1,4 @@
-# rect-rs
+# rect (`rect-rs`)
 
 Declarative, daemonless, agent-first macOS multi-window layout CLI written in Rust (implements `clade:RFC-63`).
 
@@ -6,15 +6,15 @@ Documentation & latest signed macOS releases: **https://tyrchen.github.io/rect-r
 
 ## Highlights
 
-- **Declarative horizontal & 2D layouts**: arrange multiple apps in one command (`rect-rs tile chrome ghostty:50% safari`, `rect-rs center`, `rect-rs apply --dsl`, or `rect-rs apply --spec -`).
-- **Configurable Profiles & Presets**: define reusable `[profiles.<name>]` (such as `strict`, `reflow`, `auto-launch`, `compact`) and `[presets.<name>]` in `~/.config/rect-rs/config.toml` to control `on_missing`, `gap`, `padding`, `screen`, and multi-screen layouts.
+- **Declarative horizontal & 2D layouts**: arrange multiple apps in one command (`rect tile chrome ghostty:50% safari`, `rect center`, `rect apply --dsl`, or `rect apply --spec -`).
+- **Configurable Profiles & Presets**: define reusable `[profiles.<name>]` (such as `strict`, `reflow`, `auto-launch`, `compact`) and `[presets.<name>]` in `~/.config/rect/config.toml` to control `on_missing`, `gap`, `padding`, `screen`, and multi-screen layouts.
 - **Agent-friendly JSON loop**: `doctor` -> `inspect --json` -> `--dry-run --json` -> `tile`/`preset`/`apply --json` (reporting `requested`, `actual`, and `delta`) -> `undo --json`.
 - **Rectangle-grade window moving**: RAII `AXEnhancedUserInterface` guard (skipping when VoiceOver/Switch Control is active), dynamic `sizeFirst` vs `positionFirst` ordering for cross-screen moves, AppKit-to-AX coordinate flipping, and `BestEffort` display-bounds clamping.
 - **Zero background daemon**: single native Rust binary with millisecond startup.
 
 ## Installation & Build
 
-Install the latest Developer ID signed macOS release:
+Install the latest Developer ID signed macOS release (`rect`):
 
 ```bash
 curl -fsSL https://tyrchen.github.io/rect-rs/install.sh | sh
@@ -30,34 +30,34 @@ make install
 
 ```bash
 # 1. Check macOS Accessibility permissions (pass --prompt to trigger macOS dialog)
-rect-rs doctor
+rect doctor
 
-# 2. Initialize starter config (~/.config/rect-rs/config.toml) with sample profiles & presets
-rect-rs config init
+# 2. Initialize starter config (~/.config/rect/config.toml) with sample profiles & presets
+rect config init
 
 # 3. Inspect displays and windows on the current Space
-rect-rs inspect --json
+rect inspect --json
 
 # 4. Tile windows horizontally
-rect-rs tile chrome ghostty axon
-rect-rs tile chrome ghostty:50% safari --dry-run
-rect-rs center ghostty 60%
-rect-rs apply --dsl 'ghostty:60% | (chrome / safari)'
+rect tile chrome ghostty axon
+rect tile chrome ghostty:50% safari --dry-run
+rect center ghostty 60%
+rect apply --dsl 'ghostty:60% | (chrome / safari)'
 
 # 5. Use presets and profiles
-rect-rs profile list
-rect-rs preset list
-rect-rs p focus-term
-rect-rs p tri --profile auto-launch
+rect profile list
+rect preset list
+rect p focus-term
+rect p tri --profile auto-launch
 
 # 6. Capture current layout or roll back
-rect-rs preset capture my-desk
-rect-rs undo
+rect preset capture my-desk
+rect undo
 ```
 
-## Configuration (`~/.config/rect-rs/config.toml`)
+## Configuration (`~/.config/rect/config.toml`)
 
-Override the config path with `--config <PATH>` or `RECT_RS_CONFIG`. Precedence from highest to lowest:
+Override the config path with `--config <PATH>` or `RECT_CONFIG`. Precedence from highest to lowest:
 `CLI flags` > `Preset / Spec overrides` > `Profile ([profiles.<name>])` > `[defaults]` > built-in defaults.
 
 ```toml

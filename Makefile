@@ -1,7 +1,7 @@
 CODESIGN_IDENTITY ?= Developer ID Application: Tian Chen (P5YL2MWHJ8)
-INSTALL_BIN ?= $(HOME)/.cargo/bin/rect-rs
+INSTALL_BIN ?= $(HOME)/.cargo/bin/rect
 TARGET_DIR := $(shell cargo metadata --format-version 1 --no-deps 2>/dev/null | python3 -c "import sys,json; print(json.load(sys.stdin)['target_directory'])" 2>/dev/null || echo target)
-VERSION := $(shell cargo metadata --format-version 1 --no-deps 2>/dev/null | python3 -c "import sys,json; print([p['version'] for p in json.load(sys.stdin)['packages'] if p['name']=='rect-rs'][0])" 2>/dev/null || echo 0.1.0)
+VERSION := $(shell cargo metadata --format-version 1 --no-deps 2>/dev/null | python3 -c "import sys,json; print([p['version'] for p in json.load(sys.stdin)['packages'] if p['name']=='rect-rs'][0])" 2>/dev/null || echo 0.1.1)
 
 build:
 	@cargo build --workspace
@@ -29,36 +29,36 @@ ci: lint test audit
 install:
 	@cargo build --release -p rect-rs
 	@mkdir -p "$(dir $(INSTALL_BIN))"
-	@cp "$(TARGET_DIR)/release/rect-rs" "$(INSTALL_BIN)"
+	@cp "$(TARGET_DIR)/release/rect" "$(INSTALL_BIN)"
 	@if security find-identity -v -p codesigning 2>/dev/null | grep -Fq "$(CODESIGN_IDENTITY)"; then \
 		codesign --force --options runtime --timestamp --sign "$(CODESIGN_IDENTITY)" "$(INSTALL_BIN)"; \
 		codesign --verify --strict --verbose=2 "$(INSTALL_BIN)"; \
 	else \
 		codesign --force --sign - "$(INSTALL_BIN)"; \
 	fi
-	@echo "Installed signed rect-rs to $(INSTALL_BIN)"
+	@echo "Installed signed rect to $(INSTALL_BIN)"
 
 release-macos:
 	@rm -rf dist && mkdir -p dist/stage
 	@cargo build --release --target aarch64-apple-darwin -p rect-rs
 	@cargo build --release --target x86_64-apple-darwin -p rect-rs
 	@lipo -create \
-		"$(TARGET_DIR)/aarch64-apple-darwin/release/rect-rs" \
-		"$(TARGET_DIR)/x86_64-apple-darwin/release/rect-rs" \
-		-output dist/stage/rect-rs-universal
+		"$(TARGET_DIR)/aarch64-apple-darwin/release/rect" \
+		"$(TARGET_DIR)/x86_64-apple-darwin/release/rect" \
+		-output dist/stage/rect-universal
 	@for arch in aarch64-apple-darwin x86_64-apple-darwin universal-apple-darwin; do \
 		mkdir -p "dist/stage/$$arch"; \
 		if [ "$$arch" = "universal-apple-darwin" ]; then \
-			cp dist/stage/rect-rs-universal "dist/stage/$$arch/rect-rs"; \
+			cp dist/stage/rect-universal "dist/stage/$$arch/rect"; \
 		else \
-			cp "$(TARGET_DIR)/$$arch/release/rect-rs" "dist/stage/$$arch/rect-rs"; \
+			cp "$(TARGET_DIR)/$$arch/release/rect" "dist/stage/$$arch/rect"; \
 		fi; \
-		codesign --force --options runtime --timestamp --sign "$(CODESIGN_IDENTITY)" "dist/stage/$$arch/rect-rs"; \
-		codesign --verify --strict --verbose=2 "dist/stage/$$arch/rect-rs"; \
+		codesign --force --options runtime --timestamp --sign "$(CODESIGN_IDENTITY)" "dist/stage/$$arch/rect"; \
+		codesign --verify --strict --verbose=2 "dist/stage/$$arch/rect"; \
 		cp README.md LICENSE.md "dist/stage/$$arch/"; \
-		tar -C "dist/stage/$$arch" -czf "dist/rect-rs-v$(VERSION)-$$arch.tar.gz" rect-rs README.md LICENSE.md; \
+		tar -C "dist/stage/$$arch" -czf "dist/rect-v$(VERSION)-$$arch.tar.gz" rect README.md LICENSE.md; \
 	done
-	@(cd dist && shasum -a 256 rect-rs-v$(VERSION)-*.tar.gz > SHA256SUMS.txt)
+	@(cd dist && shasum -a 256 rect-v$(VERSION)-*.tar.gz > SHA256SUMS.txt)
 	@rm -rf dist/stage
 	@ls -lh dist/
 

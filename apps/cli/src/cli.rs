@@ -1,4 +1,4 @@
-//! Clap CLI command definitions for `rect-rs`.
+//! Clap CLI command definitions for `rect`.
 
 use std::path::PathBuf;
 
@@ -10,11 +10,11 @@ use rect_rs_core::{
 
 /// Declarative, daemonless, agent-first macOS multi-window layout CLI.
 #[derive(Debug, Parser)]
-#[command(name = "rect-rs", version, about, long_about = None)]
+#[command(name = "rect", version, about, long_about = None)]
 pub struct Cli {
-    /// Path to configuration file (defaults to `$RECT_RS_CONFIG` or
-    /// `~/.config/rect-rs/config.toml`).
-    #[arg(long, global = true, env = "RECT_RS_CONFIG")]
+    /// Path to configuration file (defaults to `$RECT_CONFIG` or
+    /// `~/.config/rect/config.toml`).
+    #[arg(long, global = true, env = "RECT_CONFIG")]
     pub config: Option<PathBuf>,
 
     /// Enable verbose diagnostic logging to stderr.
@@ -35,7 +35,7 @@ pub enum Command {
     /// Inspect displays and windows on the current Space in unified AX top-left coordinates.
     Inspect(InspectArgs),
 
-    /// Arrange windows horizontally left-to-right (e.g. `rect-rs tile chrome ghostty:50% safari`).
+    /// Arrange windows horizontally left-to-right (e.g. `rect tile chrome ghostty:50% safari`).
     Tile(TileArgs),
 
     /// Focus one window in the center with optional flanking windows on left and right sides.
@@ -52,7 +52,7 @@ pub enum Command {
     /// List or inspect reusable configuration profiles (`[profiles.<name>]`).
     Profile(ProfileCommand),
 
-    /// Inspect or initialize the `rect-rs` configuration file.
+    /// Inspect or initialize the `rect` configuration file.
     Config(ConfigCommand),
 
     /// Restore window frames from the undo snapshot stack (up to 20 recent layouts).

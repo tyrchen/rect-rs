@@ -206,8 +206,7 @@ pub fn format_undo(report: &UndoReport) -> String {
 #[must_use]
 pub fn format_preset_list(cfg: &Config) -> String {
     if cfg.presets.is_empty() {
-        return "No presets configured. Run `rect-rs config init` or `rect-rs preset capture \
-                <name>`.\n"
+        return "No presets configured. Run `rect config init` or `rect preset capture <name>`.\n"
             .to_owned();
     }
     let mut s = String::new();
@@ -252,7 +251,7 @@ pub fn format_profile_list(cfg: &Config) -> String {
         let _ = writeln!(
             s,
             "\nNo profiles configured. Add `[profiles.<name>]` sections in config.toml or run \
-             `rect-rs config init`."
+             `rect config init`."
         );
         return s;
     }
